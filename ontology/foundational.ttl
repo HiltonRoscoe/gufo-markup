@@ -46,7 +46,7 @@ markup:NormativePublication a owl:Class , gufo:Kind ;
     rdfs:label "normative publication"@en ;
     skos:definition "A published document that states norms, designated by a publisher, with an edition. Corrigenda and errata amend a publication. They are the same kind of individual."@en ;
     cov:clauseNumber "1" ;
-    rdfs:comment "One identity for ISO standards, W3C Recommendations, technical corrigenda, and errata. Being cited, or being a host specification, is a role of this Kind."@en .
+    rdfs:comment "One identity for ISO standards, W3C Recommendations, technical corrigenda, and errata. Being cited, or being a host specification, is a role of this Kind. No finer gUFO class applies: gUFO has no social object, and a publication is not a functional complex, a collection, or a quantity."@en .
 
 markup:InternationalStandard a owl:Class , gufo:SubKind ;
     rdfs:subClassOf markup:NormativePublication ;
