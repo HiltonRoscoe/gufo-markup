@@ -150,3 +150,11 @@ markup:violationSubject a owl:ObjectProperty ;
     rdfs:domain markup:Violation ;
     rdfs:range gufo:Endurant ;
     cov:clauseNumber "11" .
+
+# ---------------------------------------------------------------------------
+# Alignment
+# ---------------------------------------------------------------------------
+
+markup:alignsWith a owl:ObjectProperty ;
+    rdfs:label "aligns with"@en ;
+    skos:definition "Relates a class to a class in another ontology that names the same idea under different constraints. The property does not imply subclass. It has no domain and no range."@en .
