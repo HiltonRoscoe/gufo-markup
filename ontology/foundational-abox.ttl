@@ -1,0 +1,57 @@
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Markup publication individuals"@en ;
+    rdfs:comment """
+        One IRI for each shared publication. Citing ontologies use these IRIs.
+        They do not mint a second individual for the same edition.
+    """@en .
+
+markup:iso8879 a markup:InternationalStandard ;
+    rdfs:label "ISO 8879:1986"@en ;
+    markup:defines markup:sgmlFormalLanguage .
+
+markup:iso8879cor1 a markup:TechnicalCorrigendum ;
+    rdfs:label "ISO 8879:1986/Cor.1:1996"@en ;
+    markup:amends markup:iso8879 .
+
+markup:iso8879cor2 a markup:TechnicalCorrigendum ;
+    rdfs:label "ISO 8879:1986/Cor.2:1999"@en ;
+    markup:amends markup:iso8879 .
+
+markup:iso10179 a markup:InternationalStandard ;
+    rdfs:label "ISO/IEC 10179:1996"@en ;
+    markup:defines markup:dssslFormalLanguage .
+
+markup:iso10744 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10744"@en ;
+    markup:defines markup:hytimeFormalLanguage .
+
+markup:xml10FifthEdition a markup:Recommendation ;
+    rdfs:label "XML 1.0 Fifth Edition"@en ;
+    markup:defines markup:xmlFormalLanguage .
+
+markup:sgmlFormalLanguage a markup:FormalLanguage ;
+    rdfs:label "SGML formal language"@en .
+
+markup:dssslFormalLanguage a markup:FormalLanguage ;
+    rdfs:label "DSSSL formal language"@en .
+
+markup:hytimeFormalLanguage a markup:FormalLanguage ;
+    rdfs:label "HyTime formal language"@en .
+
+markup:xmlFormalLanguage a markup:FormalLanguage ;
+    rdfs:label "XML formal language"@en .
+
+markup:sampleConstraint a markup:Constraint ;
+    rdfs:label "sample constraint"@en .
+
+markup:sampleViolation a markup:Violation ;
+    markup:violates markup:sampleConstraint ;
+    markup:violationSubject markup:iso8879 ;
+    rdfs:label "sample violation"@en .

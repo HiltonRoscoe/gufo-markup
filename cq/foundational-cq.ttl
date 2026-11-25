@@ -1,0 +1,68 @@
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-Markup competency questions"@en .
+
+markup:CompetencyQuestion a owl:Class .
+markup:sparqlQuery a owl:AnnotationProperty .
+markup:expectedAnswer a owl:AnnotationProperty .
+
+markup:CQ-publication-object a markup:CompetencyQuestion ;
+    rdfs:label "Is a normative publication an object?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE { markup:NormativePublication rdfs:subClassOf gufo:Object }
+        """ ;
+    markup:expectedAnswer "True. The one Kind specializes gufo:Object." .
+
+markup:CQ-iso-object a markup:CompetencyQuestion ;
+    rdfs:label "Is ISO 8879 an object?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE { markup:iso8879 a gufo:Object }
+        """ ;
+    markup:expectedAnswer "True. One individual, an international standard." .
+
+markup:CQ-language-abstract a markup:CompetencyQuestion ;
+    rdfs:label "Is a formal language abstract?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE { markup:FormalLanguage rdfs:subClassOf gufo:AbstractIndividual }
+        """ ;
+    markup:expectedAnswer "True. The rule-set is an abstract individual." .
+
+markup:CQ-language-not-object a markup:CompetencyQuestion ;
+    rdfs:label "Is the sample formal language an object?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE { markup:sgmlFormalLanguage a gufo:Object }
+        """ ;
+    markup:expectedAnswer "False. A formal language is not an object." .
+
+markup:CQ-defines a markup:CompetencyQuestion ;
+    rdfs:label "Does ISO 8879 define the SGML formal language?"@en ;
+    markup:sparqlQuery """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE { markup:iso8879 markup:defines markup:sgmlFormalLanguage }
+        """ ;
+    markup:expectedAnswer "True. The publication defines the rule-set." .
+
+markup:CQ-violation a markup:CompetencyQuestion ;
+    rdfs:label "Is a violation a situation that violates a constraint?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE {
+            markup:sampleViolation a gufo:Situation .
+            markup:sampleViolation markup:violates markup:sampleConstraint .
+        }
+        """ ;
+    markup:expectedAnswer "True. The rule is abstract. The failure is a situation." .

@@ -1,0 +1,17 @@
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Markup smoke test"@en ;
+    rdfs:comment "Phase 0. One class, loaded alone. Do not load this file with the foundational module."@en .
+
+# Reference decision, before the axiom. This class is the shared publication Kind.
+# The module imports gUFO only. It does not subclass a class from a specification ontology.
+markup:NormativePublication a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "normative publication"@en ;
+    rdfs:comment "gUFO 1.0.0 has no UFO-C categories. A published norm is an object. The rule-set it defines is an abstract individual, declared in the spine."@en .

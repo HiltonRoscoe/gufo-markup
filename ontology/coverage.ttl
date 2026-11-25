@@ -1,0 +1,55 @@
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#coverage> a owl:Ontology ;
+    dc:title "gUFO-Markup clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+markup:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ; cov:status "encoded" ; cov:addressedBy markup:NormativePublication ;
+    rdfs:label "1 coverage"@en .
+markup:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ; cov:status "encoded" ; cov:addressedBy markup:InternationalStandard ;
+    rdfs:label "2 coverage"@en .
+markup:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ; cov:status "encoded" ; cov:addressedBy markup:Recommendation ;
+    rdfs:label "3 coverage"@en .
+markup:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ; cov:status "encoded" ; cov:addressedBy markup:TechnicalCorrigendum ;
+    rdfs:label "4 coverage"@en .
+markup:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ; cov:status "encoded" ; cov:addressedBy markup:Erratum ;
+    rdfs:label "5 coverage"@en .
+markup:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ; cov:status "encoded" ; cov:addressedBy markup:ReferencedPublication ;
+    rdfs:label "6 coverage"@en .
+markup:Coverage-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7" ; cov:status "encoded" ; cov:addressedBy markup:HostSpecification ;
+    rdfs:label "7 coverage"@en .
+markup:Coverage-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "8" ; cov:status "encoded" ; cov:addressedBy markup:FormalLanguage ;
+    rdfs:label "8 coverage"@en .
+markup:Coverage-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9" ; cov:status "encoded" ; cov:addressedBy markup:defines ;
+    rdfs:label "9 coverage"@en .
+markup:Coverage-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "10" ; cov:status "encoded" ; cov:addressedBy markup:Constraint ;
+    rdfs:label "10 coverage"@en .
+markup:Coverage-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "11" ; cov:status "encoded" ; cov:addressedBy markup:Violation ;
+    rdfs:label "11 coverage"@en .
+markup:Coverage-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "12" ; cov:status "encoded" ; cov:addressedBy markup:IetfRfc ;
+    rdfs:label "12 coverage"@en .
+markup:Coverage-13 a cov:ClauseCoverage ;
+    cov:clauseNumber "13" ; cov:status "encoded" ; cov:addressedBy markup:RequirementLevel ;
+    rdfs:label "13 coverage"@en .
+markup:Coverage-14 a cov:ClauseCoverage ;
+    cov:clauseNumber "14" ; cov:status "encoded" ; cov:addressedBy markup:hasRequirementLevel ;
+    rdfs:label "14 coverage"@en .
+markup:Coverage-15 a cov:ClauseCoverage ;
+    cov:clauseNumber "15" ; cov:status "encoded" ; cov:addressedBy markup:Bcp14CaseRule ;
+    rdfs:label "15 coverage"@en .

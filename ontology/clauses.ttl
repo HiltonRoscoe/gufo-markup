@@ -1,0 +1,70 @@
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#clauses> a owl:Ontology ;
+    dc:title "gUFO-Markup clause manifest"@en ;
+    rdfs:comment "Leaves of the shared model. Numbers are local. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+markup:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ; cov:clauseTitle "Normative publication"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1 Normative publication"@en .
+markup:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ; cov:clauseTitle "International standard"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2 International standard"@en .
+markup:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ; cov:clauseTitle "Recommendation"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3 Recommendation"@en .
+markup:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ; cov:clauseTitle "Technical corrigendum"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "4 Technical corrigendum"@en .
+markup:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ; cov:clauseTitle "Erratum"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "5 Erratum"@en .
+markup:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ; cov:clauseTitle "Referenced publication"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "6 Referenced publication"@en .
+markup:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ; cov:clauseTitle "Host specification"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "7 Host specification"@en .
+markup:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ; cov:clauseTitle "Formal language"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "8 Formal language"@en .
+markup:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ; cov:clauseTitle "Defines"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "9 Defines"@en .
+markup:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ; cov:clauseTitle "Constraint"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "10 Constraint"@en .
+markup:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ; cov:clauseTitle "Violation"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "11 Violation"@en .
+markup:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ; cov:clauseTitle "IETF RFC"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "12 IETF RFC"@en .
+markup:Clause-13 a cov:Clause ;
+    cov:clauseNumber "13" ; cov:clauseTitle "BCP 14 requirement level"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "13 BCP 14 requirement level"@en .
+markup:Clause-14 a cov:Clause ;
+    cov:clauseNumber "14" ; cov:clauseTitle "Has requirement level"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "14 Has requirement level"@en .
+markup:Clause-15 a cov:Clause ;
+    cov:clauseNumber "15" ; cov:clauseTitle "BCP 14 uppercase key word rule"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "15 BCP 14 uppercase key word rule"@en .

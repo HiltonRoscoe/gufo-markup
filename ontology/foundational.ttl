@@ -1,0 +1,152 @@
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO markup middle ontology"@en ;
+    rdfs:comment """
+        Shared model for published norms and the formal languages they define.
+        Reference decision, before any axiom: this ontology owns the one Kind
+        of a normative publication. Specification ontologies import this IRI.
+        They do not import one another in order to share it. XML does not
+        import SGML. Element, attribute, document, and parse stay in the
+        specification ontologies.
+
+        gUFO 1.0.0 has no UFO-C categories. A publication is an object.
+        A formal language is the rule-set, an abstract individual.
+        A publication defines a formal language. The two are not the same individual.
+
+        A constraint is the rule. A violation is the situation in which that
+        rule fails of a subject. An error in a specification ontology is a
+        subclass of markup:Violation.
+
+        Definitions are original wording. markup:specQuote is unused.
+    """@en .
+
+markup:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The one Kind
+# ---------------------------------------------------------------------------
+
+markup:NormativePublication a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "normative publication"@en ;
+    skos:definition "A published document that states norms, designated by a publisher, with an edition. Corrigenda and errata amend a publication. They are the same kind of individual."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "One identity for ISO standards, W3C Recommendations, technical corrigenda, and errata. Being cited, or being a host specification, is a role of this Kind."@en .
+
+markup:InternationalStandard a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "international standard"@en ;
+    skos:definition "A normative publication approved and published by an international standards body."@en ;
+    cov:clauseNumber "2" .
+
+markup:Recommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "recommendation"@en ;
+    skos:definition "A normative publication issued as a W3C Recommendation."@en ;
+    cov:clauseNumber "3" .
+
+markup:TechnicalCorrigendum a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "technical corrigendum"@en ;
+    skos:definition "A normative publication that corrects or adds to an international standard."@en ;
+    cov:clauseNumber "4" .
+
+markup:Erratum a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "erratum"@en ;
+    skos:definition "A normative publication that corrects a recommendation."@en ;
+    cov:clauseNumber "5" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( markup:InternationalStandard markup:Recommendation
+                markup:TechnicalCorrigendum markup:Erratum ) ] .
+
+markup:amends a owl:ObjectProperty ;
+    rdfs:label "amends"@en ;
+    skos:definition "Relates a technical corrigendum or an erratum to the publication it corrects."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( markup:TechnicalCorrigendum markup:Erratum ) ] ;
+    rdfs:range markup:NormativePublication ;
+    cov:clauseNumber "4" ;
+    cov:clauseNumber "5" .
+
+# ---------------------------------------------------------------------------
+# Roles of the one Kind
+# ---------------------------------------------------------------------------
+
+markup:ReferencedPublication a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "referenced publication"@en ;
+    skos:definition "A normative publication in its role as a work cited by another publication. The same publication may be cited by more than one work, and it remains that publication when it is not cited."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "A role. Not a second Kind, and not a SubKind. The citing ontology types the shared individual with this role."@en .
+
+markup:HostSpecification a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "host specification"@en ;
+    skos:definition "A normative publication in its role as a work that uses a formal language and states how an implementation conforms."@en ;
+    cov:clauseNumber "7" .
+
+# ---------------------------------------------------------------------------
+# Formal language, the rule-set
+# ---------------------------------------------------------------------------
+
+markup:FormalLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "formal language"@en ;
+    skos:definition "The rule-set a publication defines: its productions, abstract syntax, and constraints. A different rule-set is a different individual. The publication that states the rules is an object."@en ;
+    cov:clauseNumber "8" ;
+    rdfs:comment "Abstract individual. Not a Kind of gufo:Object. Specification languages subclass this class."@en .
+
+markup:defines a owl:ObjectProperty ;
+    rdfs:label "defines"@en ;
+    skos:definition "Relates a normative publication to the formal language whose rules that publication states."@en ;
+    rdfs:domain markup:NormativePublication ;
+    rdfs:range markup:FormalLanguage ;
+    cov:clauseNumber "9" .
+
+# ---------------------------------------------------------------------------
+# Constraint and violation
+# ---------------------------------------------------------------------------
+
+markup:Constraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "constraint"@en ;
+    skos:definition "A rule. It is the same rule for every subject. It does not itself obtain or fail."@en ;
+    cov:clauseNumber "10" ;
+    rdfs:comment "Specification constraint classes subclass this class. The result of applying the rule is a markup:Violation."@en .
+
+markup:Violation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "violation"@en ;
+    skos:definition "A situation in which a constraint fails of a subject."@en ;
+    cov:clauseNumber "11" ;
+    rdfs:comment "An error in a specification ontology is a subclass of this situation type."@en .
+
+markup:violates a owl:ObjectProperty ;
+    rdfs:label "violates"@en ;
+    skos:definition "Relates a violation to the constraint that fails in that situation."@en ;
+    rdfs:domain markup:Violation ;
+    rdfs:range markup:Constraint ;
+    cov:clauseNumber "11" .
+
+markup:violationSubject a owl:ObjectProperty ;
+    rdfs:label "violation subject"@en ;
+    skos:definition "Relates a violation to the endurant of which the constraint fails."@en ;
+    rdfs:domain markup:Violation ;
+    rdfs:range gufo:Endurant ;
+    cov:clauseNumber "11" .

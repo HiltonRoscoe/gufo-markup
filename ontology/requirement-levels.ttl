@@ -1,0 +1,109 @@
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Markup BCP 14 requirement levels"@en ;
+    rdfs:comment """
+        Shared requirement-level vocabulary for BCP 14 (RFC 2119 as clarified by
+        RFC 8174). Reference decision, before any axiom: this module extends
+        https://hiltonroscoe.com/ns/gufo/markup# without modifying foundational.ttl so
+        existing importers remain unchanged. Specification ontologies that classify
+        normative constraints by BCP 14 strength import this module.
+
+        RFC 2119 defines five normative requirement levels (absolute requirement,
+        absolute prohibition, recommended, not recommended, optional). RFC 8174
+        clarifies that only all-uppercase appearances of those key words carry
+        normative force. RequirementLevel is an AbstractIndividualType disjoint
+        from FormalLanguage and Constraint.
+
+        Definitions are original wording. markup:specQuote is unused.
+    """@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# IETF RFC publication SubKind
+# ---------------------------------------------------------------------------
+
+markup:IetfRfc a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:NormativePublication ;
+    owl:disjointWith markup:InternationalStandard ,
+                     markup:Recommendation ,
+                     markup:TechnicalCorrigendum ,
+                     markup:Erratum ;
+    rdfs:label "IETF RFC"@en ;
+    skos:definition "A normative publication issued in the Request for Comments series, including Internet Standards and Best Current Practice documents."@en ;
+    cov:clauseNumber "12" .
+
+# ---------------------------------------------------------------------------
+# BCP 14 / RFC 2119 requirement levels
+# ---------------------------------------------------------------------------
+
+markup:RequirementLevel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith markup:FormalLanguage , markup:Constraint ;
+    owl:oneOf ( markup:mustLevel
+                markup:mustNotLevel
+                markup:shouldLevel
+                markup:shouldNotLevel
+                markup:mayLevel ) ;
+    rdfs:label "requirement level"@en ;
+    skos:definition "One of the five normative obligation levels defined by BCP 14 (RFC 2119) for classifying specification requirements."@en ;
+    cov:clauseNumber "13" .
+
+markup:mustLevel a markup:RequirementLevel ;
+    rdfs:label "MUST requirement level"@en ;
+    skos:definition "Absolute requirement level denoted by the uppercase key words MUST, REQUIRED, or SHALL."@en ;
+    cov:clauseNumber "13" .
+
+markup:mustNotLevel a markup:RequirementLevel ;
+    rdfs:label "MUST NOT requirement level"@en ;
+    skos:definition "Absolute prohibition level denoted by the uppercase key words MUST NOT or SHALL NOT."@en ;
+    cov:clauseNumber "13" .
+
+markup:shouldLevel a markup:RequirementLevel ;
+    rdfs:label "SHOULD requirement level"@en ;
+    skos:definition "Recommended requirement level denoted by the uppercase key words SHOULD or RECOMMENDED, where valid reasons may justify deviation."@en ;
+    cov:clauseNumber "13" .
+
+markup:shouldNotLevel a markup:RequirementLevel ;
+    rdfs:label "SHOULD NOT requirement level"@en ;
+    skos:definition "Discouraged requirement level denoted by the uppercase key words SHOULD NOT or NOT RECOMMENDED, where particular circumstances may permit the behavior."@en ;
+    cov:clauseNumber "13" .
+
+markup:mayLevel a markup:RequirementLevel ;
+    rdfs:label "MAY requirement level"@en ;
+    skos:definition "Optional requirement level denoted by the uppercase key words MAY or OPTIONAL."@en ;
+    cov:clauseNumber "13" .
+
+[ a owl:AllDifferent ;
+  owl:distinctMembers ( markup:mustLevel
+                        markup:mustNotLevel
+                        markup:shouldLevel
+                        markup:shouldNotLevel
+                        markup:mayLevel ) ] .
+
+markup:hasRequirementLevel a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has requirement level"@en ;
+    skos:definition "Relates a normative constraint to the single BCP 14 requirement level that governs compliance with it."@en ;
+    rdfs:domain markup:Constraint ;
+    rdfs:range markup:RequirementLevel ;
+    cov:clauseNumber "14" .
+
+# ---------------------------------------------------------------------------
+# RFC 8174 uppercase-only key word rule
+# ---------------------------------------------------------------------------
+
+markup:Bcp14CaseRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "BCP 14 uppercase key word rule"@en ;
+    skos:definition "A normative interpretation rule stating that BCP 14 key words carry their defined requirement-level meaning only when written in all uppercase letters."@en ;
+    cov:clauseNumber "15" .

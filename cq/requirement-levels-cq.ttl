@@ -1,0 +1,57 @@
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#requirement-levels-cq> a owl:Ontology ;
+    dc:title "gUFO-Markup BCP 14 competency questions"@en .
+
+markup:CompetencyQuestion a owl:Class .
+markup:sparqlQuery a owl:AnnotationProperty .
+markup:expectedAnswer a owl:AnnotationProperty .
+
+markup:CQ-rfc-is-publication a markup:CompetencyQuestion ;
+    rdfs:label "Is RFC 2119 a normative publication object?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE {
+            markup:rfc2119 a markup:NormativePublication .
+            markup:rfc2119 a gufo:Object .
+        }
+        """ ;
+    markup:expectedAnswer "True. IetfRfc is a SubKind of NormativePublication." .
+
+markup:CQ-requirement-level-abstract a markup:CompetencyQuestion ;
+    rdfs:label "Is a requirement level an abstract individual and not an object?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE { markup:mustLevel a gufo:AbstractIndividual }
+        """ ;
+    markup:expectedAnswer "True. RequirementLevel specializes gufo:AbstractIndividual." .
+
+markup:CQ-requirement-level-not-object a markup:CompetencyQuestion ;
+    rdfs:label "Is mustLevel classified as a concrete object?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE { markup:mustLevel a gufo:Object }
+        """ ;
+    markup:expectedAnswer "False. Requirement levels are abstract individuals." .
+
+markup:CQ-constraint-has-level a markup:CompetencyQuestion ;
+    rdfs:label "Does the sample constraint carry the MUST requirement level?"@en ;
+    markup:sparqlQuery """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE { markup:sampleMustConstraint markup:hasRequirementLevel markup:mustLevel }
+        """ ;
+    markup:expectedAnswer "True. Constraints link to their BCP 14 level via hasRequirementLevel." .
+
+markup:CQ-case-rule-is-constraint a markup:CompetencyQuestion ;
+    rdfs:label "Is the RFC 8174 uppercase rule a normative constraint?"@en ;
+    markup:sparqlQuery """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE { markup:rfc8174UppercaseRule a markup:Constraint }
+        """ ;
+    markup:expectedAnswer "True. Bcp14CaseRule subclasses Constraint." .

@@ -1,0 +1,28 @@
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#requirement-levels-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Markup BCP 14 requirement-level examples"@en .
+
+markup:rfc2119 a markup:IetfRfc , markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en .
+
+markup:rfc8174 a markup:IetfRfc , markup:ReferencedPublication ;
+    rdfs:label "RFC 8174"@en .
+
+markup:sampleMustConstraint a markup:Constraint ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "sample MUST constraint"@en .
+
+markup:sampleMayConstraint a markup:Constraint ;
+    markup:hasRequirementLevel markup:mayLevel ;
+    rdfs:label "sample MAY constraint"@en .
+
+markup:rfc8174UppercaseRule a markup:Bcp14CaseRule ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "RFC 8174 uppercase-only interpretation rule"@en .
