@@ -14,4 +14,4 @@
 markup:NormativePublication a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:Object ;
     rdfs:label "normative publication"@en ;
-    rdfs:comment "gUFO 1.0.0 has no UFO-C categories. A published norm is an object. The rule-set it defines is an abstract individual, declared in the spine."@en .
+    rdfs:comment "No finer gUFO class applies: gUFO has no social object, and a published norm is not a functional complex, a collection, or a quantity. The rule-set it defines is an abstract individual, declared in the spine."@en .
