@@ -49,11 +49,11 @@ class RequirementLevelsGateTest {
                         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
                         ASK WHERE { markup:mustLevel a gufo:AbstractIndividual }
                         """, 1),
-                new CqSpec("requirement-level-not-object", """
-                        PREFIX gufo: <http://purl.org/nemo/gufo#>
-                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
-                        ASK WHERE { markup:mustLevel a gufo:Object }
-                        """, 0),
+                CqSpec.inconsistency("requirement-level-not-object", """
+                        @prefix gufo: <http://purl.org/nemo/gufo#> .
+                        @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+                        markup:mustLevel a gufo:Object .
+                        """),
                 new CqSpec("constraint-has-level", """
                         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
                         ASK WHERE { markup:sampleMustConstraint markup:hasRequirementLevel markup:mustLevel }
