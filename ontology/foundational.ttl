@@ -107,10 +107,11 @@ markup:HostSpecification a owl:Class , gufo:Role ;
 
 markup:FormalLanguage a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith gufo:Object ;
     rdfs:label "formal language"@en ;
     skos:definition "The rule-set a publication defines: its productions, abstract syntax, and constraints. A different rule-set is a different individual. The publication that states the rules is an object."@en ;
     cov:clauseNumber "8" ;
-    rdfs:comment "Abstract individual. Not a Kind of gufo:Object. Specification languages subclass this class."@en .
+    rdfs:comment "Abstract individual, disjoint with gufo:Object. Specification languages subclass this class."@en .
 
 markup:defines a owl:ObjectProperty ;
     rdfs:label "defines"@en ;

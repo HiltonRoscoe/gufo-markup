@@ -40,12 +40,8 @@ markup:CQ-language-abstract a markup:CompetencyQuestion ;
 
 markup:CQ-language-not-object a markup:CompetencyQuestion ;
     rdfs:label "Is the sample formal language an object?"@en ;
-    markup:sparqlQuery """
-        PREFIX gufo: <http://purl.org/nemo/gufo#>
-        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
-        ASK WHERE { markup:sgmlFormalLanguage a gufo:Object }
-        """ ;
-    markup:expectedAnswer "False. A formal language is not an object." .
+    markup:sparqlQuery "inconsistency probe: markup:sgmlFormalLanguage a gufo:Object" ;
+    markup:expectedAnswer "inconsistent" .
 
 markup:CQ-defines a markup:CompetencyQuestion ;
     rdfs:label "Does ISO 8879 define the SGML formal language?"@en ;

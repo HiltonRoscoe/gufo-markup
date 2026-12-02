@@ -22,7 +22,7 @@
         absolute prohibition, recommended, not recommended, optional). RFC 8174
         clarifies that only all-uppercase appearances of those key words carry
         normative force. RequirementLevel is an AbstractIndividualType disjoint
-        from FormalLanguage and Constraint.
+        from FormalLanguage, Constraint, and gufo:Object.
 
         Definitions are original wording. markup:specQuote is unused.
     """@en .
@@ -49,7 +49,7 @@ markup:IetfRfc a owl:Class , gufo:SubKind ;
 
 markup:RequirementLevel a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
-    owl:disjointWith markup:FormalLanguage , markup:Constraint ;
+    owl:disjointWith markup:FormalLanguage , markup:Constraint , gufo:Object ;
     owl:oneOf ( markup:mustLevel
                 markup:mustNotLevel
                 markup:shouldLevel
