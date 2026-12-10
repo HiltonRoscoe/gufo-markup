@@ -33,12 +33,8 @@ markup:CQ-requirement-level-abstract a markup:CompetencyQuestion ;
 
 markup:CQ-requirement-level-not-object a markup:CompetencyQuestion ;
     rdfs:label "Is mustLevel classified as a concrete object?"@en ;
-    markup:sparqlQuery """
-        PREFIX gufo: <http://purl.org/nemo/gufo#>
-        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
-        ASK WHERE { markup:mustLevel a gufo:Object }
-        """ ;
-    markup:expectedAnswer "False. Requirement levels are abstract individuals." .
+    markup:sparqlQuery "inconsistency probe: markup:mustLevel a gufo:Object" ;
+    markup:expectedAnswer "inconsistent" .
 
 markup:CQ-constraint-has-level a markup:CompetencyQuestion ;
     rdfs:label "Does the sample constraint carry the MUST requirement level?"@en ;

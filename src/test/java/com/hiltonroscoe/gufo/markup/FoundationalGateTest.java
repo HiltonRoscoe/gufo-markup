@@ -50,11 +50,11 @@ class FoundationalGateTest {
                         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
                         ASK WHERE { markup:FormalLanguage rdfs:subClassOf gufo:AbstractIndividual }
                         """, 1),
-                new CqSpec("language-not-object", """
-                        PREFIX gufo: <http://purl.org/nemo/gufo#>
-                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
-                        ASK WHERE { markup:sgmlFormalLanguage a gufo:Object }
-                        """, 0),
+                CqSpec.inconsistency("language-not-object", """
+                        @prefix gufo: <http://purl.org/nemo/gufo#> .
+                        @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+                        markup:sgmlFormalLanguage a gufo:Object .
+                        """),
                 new CqSpec("defines", """
                         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
                         ASK WHERE { markup:iso8879 markup:defines markup:sgmlFormalLanguage }

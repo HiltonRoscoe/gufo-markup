@@ -35,6 +35,25 @@ Write the clause map before adding a class. For each construct that also exists 
 
 Each later phase is one module, one A-box, one catalog, and one gate test. A normative production is encoded, or recorded with a rationale that names an expressivity limit.
 
+## Event-B
+
+This middle ontology stays in OWL. `references/` holds no pinned edition, and [docs/clause-map.md](docs/clause-map.md) records that the leaves are the shared classes of this model. The closure of `https://hiltonroscoe.com/ns/gufo/markup#` is that document and gUFO. `https://hiltonroscoe.com/ns/gufo/markup#requirement-levels` imports those two. Every leaf classifies individuals that are present together. Element, attribute, document, and parse stay in the specification ontologies that import this one. The OWL modules are the whole formalization.
+
+| Clause | Reading |
+|---|---|
+| 1 | `markup:NormativePublication` is a kind of `gufo:Object`. |
+| 2–5 | International standard, recommendation, technical corrigendum, and erratum are disjoint subkinds. `markup:amends` relates a corrigendum or an erratum to the publication it corrects. Both publications are present together. |
+| 6–7 | Referenced publication and host specification are roles of that kind. |
+| 8–9 | `markup:FormalLanguage` is an abstract individual. `markup:defines` links the publication to that rule-set. The publication and the language stay distinct individuals. |
+| 10 | `markup:Constraint` is the same rule for every subject. The failure of that rule is the situation on clause 11. |
+| 11 | `markup:Violation` is a situation type. `markup:violates` and `markup:violationSubject` are the links that constitute that situation. |
+| 12 | `markup:IetfRfc` is a further disjoint subkind of normative publication. |
+| 13 | `markup:RequirementLevel` is the closed enumeration of the five BCP 14 levels. |
+| 14 | `markup:hasRequirementLevel` is a functional link from a constraint to one of those levels. |
+| 15 | `markup:Bcp14CaseRule` is a constraint: a BCP 14 key word carries its defined level when it is written in uppercase. |
+
+`markup:alignsWith` has no coverage leaf. It relates a class to a class in another ontology, and an alignment is a link between co-existing classes.
+
 ## CI
 
 GitHub Actions runs the same gate on every pull request and push to `main` (`gate / gate` is the required check). Local: `.\ci\gate.ps1` — identical to what CI runs. `ci\upstream.lock` pins this repository's upstreams; `ci\sync-deps.ps1` syncs local siblings to the pins.
