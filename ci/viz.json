@@ -1,0 +1,7 @@
+{
+  "title": "gufo-markup",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "requirement-levels": "requirement-levels.ttl"
+  }
+}
