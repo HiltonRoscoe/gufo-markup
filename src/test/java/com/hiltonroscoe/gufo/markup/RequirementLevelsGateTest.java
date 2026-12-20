@@ -61,6 +61,10 @@ class RequirementLevelsGateTest {
                 new CqSpec("case-rule-is-constraint", """
                         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
                         ASK WHERE { markup:rfc8174UppercaseRule a markup:Constraint }
+                        """, 1),
+                new CqSpec("rfc-amends-rfc", """
+                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+                        ASK WHERE { markup:rfc8174 markup:amends markup:rfc2119 }
                         """, 1));
         assertTrue(catalog.contains("markup:rfc2119 a markup:NormativePublication"));
         assertTrue(catalog.contains("markup:mustLevel a gufo:Object"));

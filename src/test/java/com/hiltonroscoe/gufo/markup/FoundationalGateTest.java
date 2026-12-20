@@ -66,6 +66,24 @@ class FoundationalGateTest {
                             markup:sampleViolation a gufo:Situation .
                             markup:sampleViolation markup:violates markup:sampleConstraint .
                         }
+                        """, 1),
+                new CqSpec("event-violation", """
+                        PREFIX gufo: <http://purl.org/nemo/gufo#>
+                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+                        ASK WHERE {
+                            markup:sampleEventViolation a markup:Violation ;
+                                markup:violationSubject markup:sampleEvent .
+                            markup:sampleEvent a gufo:Event .
+                        }
+                        """, 1),
+                new CqSpec("aligns-with-types", """
+                        PREFIX gufo: <http://purl.org/nemo/gufo#>
+                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+                        ASK WHERE {
+                            markup:alignsWith rdfs:domain gufo:Type ;
+                                rdfs:range gufo:Type .
+                        }
                         """, 1));
         assertTrue(catalog.contains("markup:NormativePublication rdfs:subClassOf gufo:Object"));
         assertTrue(catalog.contains("markup:sgmlFormalLanguage a gufo:Object"));
