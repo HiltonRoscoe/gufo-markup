@@ -84,6 +84,15 @@ class FoundationalGateTest {
                             markup:alignsWith rdfs:domain gufo:Type ;
                                 rdfs:range gufo:Type .
                         }
+                        """, 1),
+                new CqSpec("aligns-with-endpoints-typed", """
+                        PREFIX gufo: <http://purl.org/nemo/gufo#>
+                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+                        ASK WHERE {
+                            markup:sampleAlignedClass markup:alignsWith <https://example.org/ns/other#SampleAlignedTarget> .
+                            markup:sampleAlignedClass a gufo:Type .
+                            <https://example.org/ns/other#SampleAlignedTarget> a gufo:Type .
+                        }
                         """, 1));
         assertTrue(catalog.contains("markup:NormativePublication rdfs:subClassOf gufo:Object"));
         assertTrue(catalog.contains("markup:sgmlFormalLanguage a gufo:Object"));
