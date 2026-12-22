@@ -51,3 +51,11 @@ markup:CQ-case-rule-is-constraint a markup:CompetencyQuestion ;
         ASK WHERE { markup:rfc8174UppercaseRule a markup:Constraint }
         """ ;
     markup:expectedAnswer "True. Bcp14CaseRule subclasses Constraint." .
+
+markup:CQ-rfc-amends-rfc a markup:CompetencyQuestion ;
+    rdfs:label "Can an updating RFC amend another RFC?"@en ;
+    markup:sparqlQuery """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE { markup:rfc8174 markup:amends markup:rfc2119 }
+        """ ;
+    markup:expectedAnswer "True. markup:amends domain is markup:NormativePublication." .

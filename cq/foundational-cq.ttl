@@ -62,3 +62,29 @@ markup:CQ-violation a markup:CompetencyQuestion ;
         }
         """ ;
     markup:expectedAnswer "True. The rule is abstract. The failure is a situation." .
+
+markup:CQ-event-violation a markup:CompetencyQuestion ;
+    rdfs:label "Can a gufo:Event be the subject of a violation?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK WHERE {
+            markup:sampleEventViolation a markup:Violation ;
+                markup:violationSubject markup:sampleEvent .
+            markup:sampleEvent a gufo:Event .
+        }
+        """ ;
+    markup:expectedAnswer "True. violationSubject ranges over gufo:ConcreteIndividual." .
+
+markup:CQ-aligns-with-types a markup:CompetencyQuestion ;
+    rdfs:label "Does markup:alignsWith relate gufo:Type individuals via OWL 2 punning?"@en ;
+    markup:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE {
+            markup:alignsWith rdfs:domain gufo:Type ;
+                rdfs:range gufo:Type .
+        }
+        """ ;
+    markup:expectedAnswer "True. Both domain and range are gufo:Type." .

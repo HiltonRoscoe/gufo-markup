@@ -13,6 +13,7 @@ markup:rfc2119 a markup:IetfRfc , markup:ReferencedPublication ;
     rdfs:label "RFC 2119"@en .
 
 markup:rfc8174 a markup:IetfRfc , markup:ReferencedPublication ;
+    markup:amends markup:rfc2119 ;
     rdfs:label "RFC 8174"@en .
 
 markup:sampleMustConstraint a markup:Constraint ;

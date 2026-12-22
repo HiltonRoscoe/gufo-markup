@@ -78,8 +78,8 @@ markup:Erratum a owl:Class , gufo:SubKind ;
 
 markup:amends a owl:ObjectProperty ;
     rdfs:label "amends"@en ;
-    skos:definition "Relates a technical corrigendum or an erratum to the publication it corrects."@en ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( markup:TechnicalCorrigendum markup:Erratum ) ] ;
+    skos:definition "Relates a normative publication (such as a technical corrigendum, erratum, or updating RFC/standard) to the normative publication it corrects or updates."@en ;
+    rdfs:domain markup:NormativePublication ;
     rdfs:range markup:NormativePublication ;
     cov:clauseNumber "4" ;
     cov:clauseNumber "5" .
@@ -147,9 +147,9 @@ markup:violates a owl:ObjectProperty ;
 
 markup:violationSubject a owl:ObjectProperty ;
     rdfs:label "violation subject"@en ;
-    skos:definition "Relates a violation to the endurant of which the constraint fails."@en ;
+    skos:definition "Relates a violation to the concrete individual (endurant or event) of which the constraint fails."@en ;
     rdfs:domain markup:Violation ;
-    rdfs:range gufo:Endurant ;
+    rdfs:range gufo:ConcreteIndividual ;
     cov:clauseNumber "11" .
 
 # ---------------------------------------------------------------------------
@@ -158,4 +158,6 @@ markup:violationSubject a owl:ObjectProperty ;
 
 markup:alignsWith a owl:ObjectProperty ;
     rdfs:label "aligns with"@en ;
-    skos:definition "Relates a class to a class in another ontology that names the same idea under different constraints. The property does not imply subclass. It has no domain and no range."@en .
+    skos:definition "Relates a class (punned as a gufo:Type individual) to a class in another ontology that names the same idea under different constraints. The property does not imply rdfs:subClassOf."@en ;
+    rdfs:domain gufo:Type ;
+    rdfs:range gufo:Type .

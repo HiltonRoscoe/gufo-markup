@@ -55,3 +55,18 @@ markup:sampleViolation a markup:Violation ;
     markup:violates markup:sampleConstraint ;
     markup:violationSubject markup:iso8879 ;
     rdfs:label "sample violation"@en .
+
+markup:sampleEvent a gufo:Event ;
+    rdfs:label "sample event"@en .
+
+markup:sampleEventViolation a markup:Violation ;
+    markup:violates markup:sampleConstraint ;
+    markup:violationSubject markup:sampleEvent ;
+    rdfs:label "sample event violation"@en .
+
+markup:sampleAlignedClass a owl:Class ;
+    rdfs:label "sample aligned class"@en ;
+    markup:alignsWith <https://example.org/ns/other#SampleAlignedTarget> .
+
+<https://example.org/ns/other#SampleAlignedTarget> a owl:Class ;
+    rdfs:label "sample alignment target"@en .
